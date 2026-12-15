@@ -1,10 +1,10 @@
 
 window.PLD_ADMIN_CONFIG = {
-repo: {
-  owner: "Shadowdude0ps",
-  name: "roarchives-gov.github.io",
-  branch: "main"
-}
+  repo: {
+    owner: "Shadowdude0ps",
+    name: "roarchives-gov.github.io",
+    branch: "main"
+  },
   accounts: [
     {
       username: "rona.archives.admin",
