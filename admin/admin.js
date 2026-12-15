@@ -41,12 +41,12 @@ $("#aConnect").onclick=async()=>{
   if(!r.ok)throw new Error("Could not access repository ("+r.status+"). Check admin/accounts.js.");
   const data=await r.json();
   if(data.permissions&&data.permissions.push===false)throw new Error("Token needs repository Contents read and write access.");
-  TOK=token;sessionStorage.setItem(TOKEN,token);$("#aTokenInput").value="";msg.textContent="";bump();ui();
+  TOK=token;sessionStorage.setItem(TOKEN,token);$("#aTokenInput").value="";msg.textContent="";bump();ui();loadDb();
  }catch(e){msg.textContent=e.message;}
 };
 $("#aBack").onclick=()=>{sessionStorage.removeItem(WHO);sessionStorage.removeItem(POS);ui()};
 $("#aLock").onclick=lock;
-if(current()&&TOK)bump();else if(current()&&!TOK){}else{sessionStorage.removeItem(TOKEN)}
+if(current()&&TOK){bump();}else if(current()&&!TOK){}else{sessionStorage.removeItem(TOKEN)}
 ui();
 const log=t=>$("#aLog").textContent+="\n"+t;
 const enc=s=>btoa(unescape(encodeURIComponent(s)));
@@ -58,8 +58,15 @@ function csv(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){
 if(c||r.length){r.push(c);rows.push(r)}const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());return rows.map(a=>Object.fromEntries(h.map((k,i)=>[k,a[i]])))}
 let DB=null,pending=[];
 const KEY={laws:l=>l.pl,eo:e=>e.number,presidencies:p=>p.name+p.term,leadership:x=>x.title,bills:b=>b.bill+(b.congress||""),speakers:s=>s.name+s.term,ppt:s=>s.name+s.term,cabinet:c=>c.title+"|"+c.president+c.term};
-function stats(){if(!DB)return;fillAdm();$("#dL").textContent=DB.laws.length;$("#dE").textContent=DB.eo.length;$("#dP").textContent=DB.presidencies.length;$("#dU").textContent=pending.length+imgs.length}
-PL.load().then(d=>{d.leadership=d.leadership||[];DB=d;stats()});
+function stats(){if(!DB){$("#dU").textContent=pending.length+imgs.length;return}fillAdm();$("#dL").textContent=DB.laws.length;$("#dE").textContent=DB.eo.length;$("#dP").textContent=DB.presidencies.length;$("#dU").textContent=pending.length+imgs.length}
+const BASE={laws:[],eo:[],presidencies:[],leadership:[],bills:[],speakers:[],ppt:[],cabinet:[]};
+async function loadDb(){let d=null,from="";
+ if(TOK&&cfg.owner&&cfg.repo){try{const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/data/db.json?ref=${encodeURIComponent(cfg.branch)}`,{headers:{Authorization:"Bearer "+TOK,Accept:"application/vnd.github.raw+json"},cache:"no-store"});if(r.ok){d=await r.json();from="GitHub"}}catch(e){}}
+ if(!d){try{const r=await fetch("../data/db.json",{cache:"no-store"});if(r.ok){d=await r.json();from="the published site"}}catch(e){}}
+ if(d){DB={...BASE,...d};$("#msg").textContent="Database loaded from "+from+".";}
+ else{DB=null;$("#msg").textContent="Could not load data/db.json, so publishing is switched off. Reload the page and try again."}
+ stats()}
+loadDb();
 async function ingest(files){let n=0;const c=$("#coll").value;
 for(const f of files){try{const t=await f.text();let d=f.name.endsWith(".csv")?csv(t):JSON.parse(t);if(!Array.isArray(d))d=d[c]||[];
 if(c=="laws")d=d.map(x=>({...x,pages:Number(x.pages)||x.pages}));
@@ -85,7 +92,7 @@ for(const f of fs){const b=await shrink(f),nm=Date.now().toString(36)+"-"+slg(f.
 $("#phFile").value="";$("#phCap").value="";listPh();stats();$("#msg").textContent=`Added ${fs.length} photo(s) to ${p.name}. Press Commit to publish.`;bump()}catch(e){$("#msg").textContent=e.message}};
 $("#riAdd").onclick=async()=>{const k=$("#riKind").value,key=$("#riKey").value.trim(),f=$("#riFile").files[0];if(!key||!f){$("#msg").textContent="Enter the record name or number and choose an image.";return}
 try{imgs.push({path:`assets/images/${k}/${slg(key)}.jpg`,b:await shrink(f)});$("#riFile").value="";$("#riKey").value="";stats();$("#msg").textContent="Image queued. Press Commit to publish.";bump()}catch(e){$("#msg").textContent=e.message}};
-$("#aPub").onclick=async()=>{if(!TOK||!DB)return;bump();$("#aLog").textContent="Publishing\u2026";
+$("#aPub").onclick=async()=>{if(!TOK)return;if(!DB){$("#aLog").textContent="The database did not load, so nothing was published. Reload the page and try again.";return}bump();$("#aLog").textContent="Publishing\u2026";
 try{DB.updated=new Date().toISOString().slice(0,10);
 for(const f of imgs){await putRaw(f.path,f.b,"Add image "+f.path);log(f.path)}
 await put("data/db.json",JSON.stringify(DB,null,1),"Update database");log("data/db.json committed");
