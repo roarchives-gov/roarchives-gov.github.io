@@ -11,8 +11,8 @@ window.PLD_ADMIN_CONFIG = {
   },
   accounts: [
     {
-      username: "admin",
-      passwordHash: "CHANGE_WITH_SHA256_HASH",
+      username: "rona.archives.admin",
+      passwordHash: "38eb82a59d29f3298155383b5e9c576521e7e0c0de992806d79f8d958c557d81",
       role: "Administrator",
       disabled: false
     }
