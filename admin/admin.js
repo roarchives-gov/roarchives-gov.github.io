@@ -1,21 +1,54 @@
 const $=s=>document.querySelector(s);
-const V="pld-vault";let TOK=null,lt,cfg=null;
-const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function dk(p,salt){const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
-const vault=()=>{try{return JSON.parse(localStorage.getItem(V))}catch(e){return null}};
-function ui(){const v=vault();$("#aSetup").style.display=!v&&!TOK?"":"none";$("#aLogin").style.display=v&&!TOK?"":"none";$("#aOpen").style.display=TOK?"":"none";$("#aTools").style.display=TOK?"":"none";if(cfg)$("#aRepo").textContent=cfg.owner+"/"+cfg.repo+"@"+cfg.branch}
-const log=t=>$("#aLog").textContent+="\n"+t;
-function lock(){TOK=null;clearTimeout(lt);$("#uP").value="";ui()}
+const AUTH=window.PLD_ADMIN_CONFIG||{};
+const REPO=AUTH.repo||{};
+const ACCOUNTS=Array.isArray(AUTH.accounts)?AUTH.accounts:[];
+const WHO="pld_who", POS="pld_pos", TOKEN="pld_token";
+let TOK=sessionStorage.getItem(TOKEN)||null;
+let cfg={owner:REPO.owner||"",repo:REPO.name||"",branch:REPO.branch||"main"};
+let lt=null;
+const sha=async text=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)))).map(x=>x.toString(16).padStart(2,"0")).join("");
+const current=()=>sessionStorage.getItem(WHO);
+function ui(){
+ const signed=!!current()&&!!TOK;
+ $("#aLogin").style.display=!current()?"":"none";
+ $("#aToken").style.display=current()&&!TOK?"":"none";
+ $("#aOpen").style.display=signed?"":"none";
+ $("#aTools").style.display=signed?"":"none";
+ if(cfg.owner&&cfg.repo)$("#aRepo").textContent=cfg.owner+"/"+cfg.repo+"@"+cfg.branch;
+ $("#aSignedAs").textContent=signed?"Signed in as "+current()+" ("+(sessionStorage.getItem(POS)||"Administrator")+")":"";
+}
+function lock(){TOK=null;sessionStorage.removeItem(TOKEN);sessionStorage.removeItem(WHO);sessionStorage.removeItem(POS);clearTimeout(lt);$("#aPassword").value="";$("#aTokenInput").value="";ui()}
 const bump=()=>{clearTimeout(lt);lt=setTimeout(lock,600000)};
-$("#aSave").onclick=async()=>{const o=$("#gO").value.trim(),r=$("#gR").value.trim(),b=$("#gB").value.trim()||"main",t=$("#gT").value.trim(),p=$("#gP").value;
-if(!o||!r||!t||p.length<12){alert("Fill in every field. Passphrase must be 12+ characters.");return}
-const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await dk(p,salt);
-const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(t));
-try{localStorage.setItem(V,JSON.stringify({salt:b64(salt),iv:b64(iv),ct:b64(ct),cfg:{owner:o,repo:r,branch:b}}))}catch(e){alert("Storage unavailable.");return}
-$("#gT").value=$("#gP").value="";ui()};
-$("#aUnlock").onclick=async()=>{const v=vault();if(!v)return;try{const k=await dk($("#uP").value,ub(v.salt));const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(v.iv)},k,ub(v.ct));TOK=new TextDecoder().decode(pt);cfg=v.cfg;$("#uP").value="";bump();ui()}catch(e){alert("Wrong passphrase.")}};
+$("#aSignIn").onclick=async()=>{
+ const username=$("#aUsername").value.trim().toLowerCase(),password=$("#aPassword").value,msg=$("#aLoginMsg");
+ msg.textContent="Checking credentials…";
+ try{
+  const hash=await sha(password);
+  const account=ACCOUNTS.find(a=>String(a.username||"").toLowerCase()===username&&a.passwordHash===hash&&a.disabled!==true);
+  if(!account)throw new Error("Wrong username or password.");
+  sessionStorage.setItem(WHO,account.username);sessionStorage.setItem(POS,account.role||"Administrator");
+  $("#aPassword").value="";msg.textContent="";ui();
+ }catch(e){msg.textContent=e.message;}
+};
+$("#aConnect").onclick=async()=>{
+ const token=$("#aTokenInput").value.trim(),msg=$("#aTokenMsg");
+ if(!cfg.owner||!cfg.repo){msg.textContent="Set the repository owner and name in admin/accounts.js first.";return;}
+ if(!token){msg.textContent="Enter your GitHub token.";return;}
+ msg.textContent="Checking token…";
+ try{
+  const r=await fetch("https://api.github.com/repos/"+encodeURIComponent(cfg.owner)+"/"+encodeURIComponent(cfg.repo),{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});
+  if(r.status===401||r.status===403)throw new Error("That token is invalid or does not have repository access.");
+  if(!r.ok)throw new Error("Could not access repository ("+r.status+"). Check admin/accounts.js.");
+  const data=await r.json();
+  if(data.permissions&&data.permissions.push===false)throw new Error("Token needs repository Contents read and write access.");
+  TOK=token;sessionStorage.setItem(TOKEN,token);$("#aTokenInput").value="";msg.textContent="";bump();ui();
+ }catch(e){msg.textContent=e.message;}
+};
+$("#aBack").onclick=()=>{sessionStorage.removeItem(WHO);sessionStorage.removeItem(POS);ui()};
 $("#aLock").onclick=lock;
-$("#aReset").onclick=()=>{if(confirm("Delete the encrypted token from this browser?")){try{localStorage.removeItem(V)}catch(e){}lock()}};
+if(current()&&TOK)bump();else if(current()&&!TOK){}else{sessionStorage.removeItem(TOKEN)}
+ui();
+const log=t=>$("#aLog").textContent+="\n"+t;
 const enc=s=>btoa(unescape(encodeURIComponent(s)));
 async function put(path,text,msg){const u=`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`,h={Authorization:"Bearer "+TOK,Accept:"application/vnd.github+json"};
 const g=await fetch(u+"?ref="+encodeURIComponent(cfg.branch),{headers:h});const sha=g.ok?(await g.json()).sha:undefined;

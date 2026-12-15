@@ -5,14 +5,19 @@
 <body data-page="admin"><div id="hdr"></div>
 <main class="wrap">
 <h2>Admin Panel</h2>
-<div class="lock" id="aSetup"><b>First-time setup</b>
-<label>GitHub owner</label><input id="gO"><label>Repository</label><input id="gR"><label>Branch</label><input id="gB" value="main">
-<label>Fine-grained access token (Contents: read &amp; write, this repo only)</label><input id="gT" type="password" autocomplete="off">
-<label>Choose an admin passphrase (min. 12 characters)</label><input id="gP" type="password" autocomplete="off">
-<p><button id="aSave">Encrypt &amp; save token</button></p></div>
-<div class="lock" id="aLogin" style="display:none"><b>Admin login</b>
-<label>Passphrase</label><input id="uP" type="password" autocomplete="off"><p class="row"><button id="aUnlock">Unlock</button><button class="alt" id="aReset">Reset vault</button></p></div>
-<div class="lock" id="aOpen" style="display:none;max-width:none"><b>Signed in</b> <span class="tag" id="aRepo"></span> <button class="alt" id="aLock" style="float:right">Lock</button></div>
+<div class="lock" id="aLogin">
+<b>Administrator login</b>
+<label for="aUsername">Username</label><input id="aUsername" autocomplete="username" required>
+<label for="aPassword">Password</label><input id="aPassword" type="password" autocomplete="current-password" required>
+<p><button id="aSignIn">Log in</button></p><p id="aLoginMsg" class="note" role="status"></p>
+</div>
+<div class="lock" id="aToken" style="display:none">
+<b>Connect to GitHub</b>
+<p class="note">Enter your GitHub token to publish changes. It is checked against the configured repository and kept in this browser tab only.</p>
+<label for="aTokenInput">GitHub fine-grained token</label><input id="aTokenInput" type="password" autocomplete="off" required>
+<p><button id="aConnect">Continue</button> <button class="alt" id="aBack">Back</button></p><p id="aTokenMsg" class="note" role="status"></p>
+</div>
+<div class="lock" id="aOpen" style="display:none;max-width:none"><b>Signed in</b> <span class="tag" id="aRepo"></span> <span id="aSignedAs" class="note"></span> <button class="alt" id="aLock" style="float:right">Log out</button></div>
 <div id="aTools" style="display:none"><div class="stats" style="margin-top:16px"><div class="stat"><b id="dL">0</b><span>laws</span></div><div class="stat"><b id="dE">0</b><span>executive orders</span></div><div class="stat"><b id="dP">0</b><span>presidencies</span></div><div class="stat"><b id="dU">0</b><span>unpublished uploads</span></div></div>
 <div class="cards">
 <div class="card"><h3>Import</h3><div class="drop" id="drop" style="padding:18px"><p class="note" style="margin:0 0 8px">Drop JSON or CSV files here</p><select id="coll"><option value="laws">Public laws</option><option value="eo">Executive orders</option><option value="presidencies">Presidencies</option><option value="leadership">Leadership</option><option value="bills">Bills</option><option value="speakers">Speakers</option><option value="ppt">Presidents pro tempore</option><option value="cabinet">Cabinet</option></select> <input type="file" id="file" accept=".json,.csv" multiple style="margin-top:8px"></div><p id="msg" class="note"></p>
@@ -33,7 +38,7 @@ cabinet: title, name, president, term</pre></div>
 <div class="card"><h3>Export</h3><p class="note" style="margin-top:0">Download the working copy of the database.</p><p class="row"><button id="expJ">Full JSON</button><button class="alt" id="expC">Selected as CSV</button></p></div>
 <div class="card"><h3>Publish to GitHub</h3><p class="note" style="margin-top:0">Commits <code>data/db.json</code> and the original files under <code>data/uploads/</code>.</p><p class="row"><button id="aPub">Commit to GitHub</button></p><pre id="aLog">Ready.</pre></div>
 </div></div>
-<p class="note" style="max-width:720px">Security: the token is encrypted in this browser (AES-256-GCM, PBKDF2 310,000 rounds) and held in memory only while unlocked, with a 10-minute auto-lock. This is a client-side vault, not a server login, so the real protection is a fine-grained token limited to one repo with an expiry.</p>
+<p class="note" style="max-width:720px">Login follows the Irish Observer-style flow: username/password first, then a GitHub token for the configured repository. The token is held in sessionStorage for this browser tab and cleared on logout. Password hashes and account configuration are in admin/accounts.js; because this is a static GitHub Pages site, this is client-side access control, not server-side authentication.</p>
 </main><div id="ftr"></div>
-<script src="../assets/app.js" data-root="../"></script><script src="admin.js"></script>
+<script src="../assets/app.js" data-root="../"></script><script src="accounts.js"></script><script src="admin.js"></script>
 </body></html>
