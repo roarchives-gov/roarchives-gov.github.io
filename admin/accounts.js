@@ -1,7 +1,7 @@
 
 window.PLD_ADMIN_CONFIG = {
 repo: {
-  owner: "roarchives-gov",
+  owner: "roarchives.gov",
   name: "roarchives-gov.github.io",
   branch: "main"
 }
