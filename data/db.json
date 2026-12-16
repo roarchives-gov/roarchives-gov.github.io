@@ -49,20 +49,7 @@
    "pages": 212
   }
  ],
- "eo": [
-  {
-   "number": "EO 1",
-   "title": "Establishing the Federal Records Modernization Program",
-   "date": "2026-02-10",
-   "president": "The President"
-  },
-  {
-   "number": "EO 2",
-   "title": "Strengthening Public Access to Government Information",
-   "date": "2026-05-12",
-   "president": "The President"
-  }
- ],
+ "eo": [],
  "presidencies": [
   {
    "name": "Gavin Newsome Jr.",
@@ -75,6 +62,17 @@
    "party": "D",
    "term": "1990-1993",
    "congress": "Unknown"
+  },
+  {
+   "name": "James Lord",
+   "party": "D",
+   "term": "Unknown",
+   "congress": "Unknown",
+   "bio": "Unknown"
+  },
+  {
+   "name": "MATEO POWELL-BISHOP",
+   "term": "25/04/2026 - 20/06/2026"
   }
  ],
  "leadership": [
