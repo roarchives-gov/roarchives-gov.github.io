@@ -1,6 +1,85 @@
 {
  "laws": [],
- "eo": [],
+ "eo": [
+  {
+   "number": "Executive Order 2001-01",
+   "title": "Priority Classification of Secret Service Protective Priorities",
+   "president": "Mateo Powell-Bishop",
+   "date": "2026-04-24"
+  },
+  {
+   "number": "Executive Order 2001-02",
+   "title": "Elevation of select Senior Officials to Cabinet & Sub-Cabinet",
+   "date": "2026-04-25",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "number": "Executive Order 2001-03",
+   "title": "DELEGATION OF AUTHORITY OVER SECURITY CLEARANCES DETERMINATIONS TO THE OFFICE OF THE DIRECTOR OF NATIONAL INTELLIGENCE",
+   "president": "Mateo Powell-Bishop",
+   "date": "2026-04-30"
+  },
+  {
+   "number": "Executive Order 2001-04",
+   "title": "Enhancing Intelligence Community Coordination and Centralizing Intelligence Reporting Under the Director of National Intelligence",
+   "president": "Mateo Powell-Bishop",
+   "date": "2026-03-30"
+  },
+  {
+   "number": "2002-05",
+   "title": "Exclusion of Individuals Determined to Pose National Security Risks from Federal Employment",
+   "president": "Mateo Powell-Bishop",
+   "date": "2026-05-02"
+  },
+  {
+   "number": "2002-06",
+   "title": "Establishing Priority of Duties for Dual-Assigned Federal Personnel",
+   "president": "Mateo Powell-Bishop",
+   "date": "2026-05-02"
+  },
+  {
+   "number": "2002-07",
+   "title": "Establishing Protective Security Posture Requirements Based on Defense Readiness Conditions",
+   "president": "Mateo Powell-Bishop",
+   "date": "2026-05-02"
+  },
+  {
+   "number": "2003-08",
+   "title": "Establishing an effective Presidential Records Preservation system for all Non-classified Communication",
+   "president": "Mateo Powell-Bishop",
+   "date": "2026-05-13"
+  },
+  {
+   "number": "2003-09",
+   "title": "Standardization of Official Discord Identification Across Executive Departments and Agencies",
+   "president": "Mateo Powell-Bishop",
+   "date": "2026-05-14"
+  },
+  {
+   "number": "2004-10",
+   "title": "Establishment of Agency Personnel Performance and Activity Quota Systems",
+   "president": "Mateo Powell-Bishop",
+   "date": "2026-05-17"
+  },
+  {
+   "number": "2004-11",
+   "title": "Establishment of the Global War on Terrorism Medals",
+   "president": "Mateo Powell-Bishop",
+   "date": "2026-05-19"
+  },
+  {
+   "number": "2026-12",
+   "title": "Recruitment Suspension Authority for National Special Security Events",
+   "president": "Mateo Powell-Bishop",
+   "date": "2026-06-04"
+  },
+  {
+   "number": "2026-13",
+   "title": "Expansion of Federal Prison Administration Authority",
+   "president": "Mateo Powell-Bishop",
+   "date": "2026-06-08"
+  }
+ ],
  "presidencies": [
   {
    "name": "Gavin Newsome Jr.",
