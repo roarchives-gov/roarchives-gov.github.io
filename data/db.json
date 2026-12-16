@@ -1,4 +1,5 @@
 {
+ "categories": [],
  "laws": [],
  "eo": [
   {
@@ -126,6 +127,13 @@
    "title": "Establishing a Federal Task Force on Anti-Corruption, Transnational Organized Crime, and Counterterrorism",
    "president": "Mason Smith",
    "date": "2026-09-02"
+  },
+  {
+   "number": "DW-2026-22",
+   "title": "Priority Classification of Secret Service Protective Priorities",
+   "president": "Dallas Williams",
+   "date": "2026-10-01",
+   "link": "https://drive.google.com/file/d/1z17jqVKwMy0W5727ymtCRMnIOlpE8Z6W/view"
   }
  ],
  "presidencies": [
