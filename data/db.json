@@ -1,5 +1,4 @@
 {
- "updated": "2026-12-15",
  "laws": [
   {
    "pl": "1-1",
@@ -102,5 +101,6 @@
  "bills": [],
  "speakers": [],
  "ppt": [],
- "cabinet": []
+ "cabinet": [],
+ "updated": "2026-12-16"
 }
