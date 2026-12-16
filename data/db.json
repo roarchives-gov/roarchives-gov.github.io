@@ -78,6 +78,30 @@
    "title": "Expansion of Federal Prison Administration Authority",
    "president": "Mateo Powell-Bishop",
    "date": "2026-06-08"
+  },
+  {
+   "number": "2026-14",
+   "title": "Giving District of Columbia Metro-Captiol Police (USCMP) Jurisdiction over the National Mall",
+   "president": "Devin Miller",
+   "date": "2026-01-20"
+  },
+  {
+   "number": "2026-15",
+   "title": "Setting Priorities in the Intelligence Community",
+   "president": "Devin Miller",
+   "date": "2026-06-20"
+  },
+  {
+   "number": "2026-16",
+   "title": "Requiring All Cabinet Secretaries and Cabinet-Level Directors to post updates",
+   "president": "Devin Miller",
+   "date": "2026-06-20"
+  },
+  {
+   "number": "2026-17",
+   "title": "Establishing an Anti-Corruption Task Force",
+   "president": "Devin Miller",
+   "date": "2026-06-20"
   }
  ],
  "presidencies": [
@@ -220,7 +244,7 @@
   },
   {
    "name": "Mason Smith",
-   "party": "D",
+   "party": "Independent",
    "term": "26/07/2026-29/09/2026",
    "congress": "Unknown"
   },
