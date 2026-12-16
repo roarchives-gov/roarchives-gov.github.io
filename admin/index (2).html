@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Admin | RoNationalArchives</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .adm-tools{margin-top:8px}
+    .pubbar{position:sticky;top:8px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;box-shadow:0 8px 24px #0b1a331f}
+    .pubbar.dirty{border-left-color:var(--red)}
+    .pubbar b{display:block}
+    .pubbar span{color:var(--mut);font-size:.875rem}
+    .pubbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+    #aPub:disabled{opacity:.45;cursor:not-allowed}
+    #aLog{margin:0 0 18px;white-space:pre-wrap}
+    #tabs{margin:0 0 22px}
+    #tabs .cn{margin-left:6px;padding:1px 7px;border-radius:999px;background:#eef1f6;color:var(--mut);font-size:.75rem}
+    #tabs a.on .cn{background:#ffffff26;color:#fff}
+    .mh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px}
+    .mh h2{font-size:1.8rem;margin:0}
+    .mh p{margin:4px 0 0;max-width:46rem}
+    .mt{display:flex;gap:8px;flex-wrap:wrap}
+    .rw{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:12px 16px;margin-bottom:10px;background:#fff;border:1px solid var(--line);border-radius:16px}
+    .th{display:grid;place-items:center;width:64px;height:64px;overflow:hidden;border-radius:12px;background:linear-gradient(160deg,#1d4380,#0b1a33);color:var(--gold)}
+    .th:before{content:"\2605";grid-area:1/1}
+    .th img{grid-area:1/1;width:100%;height:100%;object-fit:cover}
+    .rx b{display:block;font-family:var(--serif);font-size:1.1rem;line-height:1.25}
+    .rx small{display:block;color:var(--mut)}
+    .bd{display:inline-block;margin:6px 6px 0 0;padding:2px 9px;border-radius:999px;background:#eef1f6;font-size:.75rem;font-weight:600;color:#3a4660}
+    .rb{display:flex;gap:8px}
+    button.dng{color:var(--red);border-color:#e4b9bf}
+    button.dng:hover{background:#fbecec}
+    .ed{padding:24px;background:#fff;border:1px solid var(--line);border-radius:20px}
+    .eh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .eh h2{margin:0;font-size:1.6rem}
+    .fg{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+    .fl.wide{grid-column:1/-1}
+    .fl label{display:block;margin-bottom:4px;font-size:.8125rem;font-weight:700;color:#3a4660}
+    .fl input,.fl select,.fl textarea{width:100%;font:inherit;padding:11px 14px;border:1px solid #c3cbdb;border-radius:12px;background:#fff}
+    .fl small{display:block;margin-top:4px;color:var(--mut);font-size:.8125rem}
+    .ib{display:flex;gap:18px;align-items:center;margin:22px 0 0;padding:16px;background:var(--bg);border-radius:16px}
+    .ibp{display:grid;place-items:center;width:110px;height:110px;flex:none;overflow:hidden;border-radius:14px;background:linear-gradient(160deg,#1d4380,#0b1a33);color:var(--gold);font-size:1.6rem}
+    .ibp:before{content:"\2605";grid-area:1/1}
+    .ibp img{grid-area:1/1;width:100%;height:100%;object-fit:cover}
+    .ib label{display:block;margin-bottom:6px;font-weight:700;font-size:.875rem}
+    .ib small,.gl small{display:block;margin-top:6px;color:var(--mut);font-size:.8125rem}
+    .gl{margin-top:26px}
+    .gl h3{margin:0 0 4px}
+    .gal2{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:14px 0}
+    .gp{padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+    .gp img{display:block;width:100%;height:110px;object-fit:cover;border-radius:10px;background:#dfe6f2}
+    .gp input{width:100%;margin:8px 0;padding:8px 10px;font:inherit;font-size:.875rem;border:1px solid #c3cbdb;border-radius:10px}
+    .gb{display:flex;gap:6px}
+    .gb button{padding:6px 10px;font-size:.8125rem;border-radius:10px}
+    .gb button:last-child{margin-left:auto}
+    .ea{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+    .ea .sp{flex:1}
+    .emsg{margin:14px 0 0;color:var(--red);font-weight:600}
+    .imp .drop{padding:18px;text-align:center;background:#fff;border:2px dashed #c3cbdb;border-radius:14px}
+    .imp .drop.over{background:#eef2fa}
+    @media(max-width:700px){.fg{grid-template-columns:1fr}.rw{grid-template-columns:52px 1fr}.rb{grid-column:1/-1}.th{width:52px;height:52px}.ib{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body data-page="admin">
+  <div id="hdr"></div>
+  <main class="wrap">
+    <div class="ph"><small>Staff</small><h1>Admin panel</h1></div>
+
+    <section class="lock" id="aLogin">
+      <b>Administrator login</b>
+      <label for="aUsername">Username</label>
+      <input id="aUsername" name="username" type="text" autocomplete="username" required>
+      <label for="aPassword">Password</label>
+      <input id="aPassword" name="password" type="password" autocomplete="current-password" required>
+      <p><button id="aSignIn" type="button">Log in</button></p>
+      <p id="aLoginMsg" class="note" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="lock" id="aToken" style="display:none">
+      <b>Connect to GitHub</b>
+      <p class="note">Enter your GitHub token to publish changes. It is kept in this browser tab only.</p>
+      <label for="aTokenInput">GitHub fine-grained token</label>
+      <input id="aTokenInput" type="password" autocomplete="off" required>
+      <p><button id="aConnect" type="button">Continue</button> <button class="alt" id="aBack" type="button">Back</button></p>
+      <p id="aTokenMsg" class="note" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="lock" id="aOpen" style="display:none;max-width:none">
+      <b>Signed in</b> <span class="tag" id="aRepo"></span>
+      <span id="aSignedAs" class="note"></span>
+      <button class="alt" id="aLock" type="button" style="float:right">Log out</button>
+    </section>
+
+    <div id="aTools" class="adm-tools" style="display:none">
+      <div class="pubbar" id="pubBar">
+        <div><b id="pbCount">No unpublished changes</b><span id="pbMsg">Everything you save here waits until you publish.</span></div>
+        <div class="acts"><button class="alt" id="aDiscard" type="button" disabled>Discard changes</button><button id="aPub" type="button" disabled>Publish to GitHub</button></div>
+      </div>
+      <pre id="aLog" hidden></pre>
+      <nav class="sub" id="tabs" aria-label="Sections"></nav>
+      <section id="panel"></section>
+    </div>
+  </main>
+  <div id="ftr"></div>
+
+  <!-- Keep this order: shared site code, account configuration, then admin logic. -->
+  <script src="../assets/app.js" data-root="../"></script>
+  <script src="accounts.js?v=3"></script>
+  <script src="admin.js?v=3"></script>
+</body>
+</html>
