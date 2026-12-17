@@ -476,6 +476,78 @@
  "bills": [],
  "speakers": [],
  "ppt": [],
- "cabinet": [],
- "updated": "2026-12-16"
+ "cabinet": [
+  {
+   "title": "Vice President",
+   "name": "Salvidor McCord",
+   "president": "Mateo Powell-Bishop",
+   "term": "25/04/2026 - 20/06/2026"
+  },
+  {
+   "title": "White House Chief of Staff",
+   "name": "Raphael Warnock",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "title": "Secretary of Commerce and Labour",
+   "name": "Joseph McCallum",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "title": "Director of National Intelligence",
+   "name": "David Sullivan",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "title": "Director of Central Intelligence",
+   "name": "Vaela Thornveil",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "title": "Ambassador to the United Nations",
+   "name": "Frank Underwood",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "title": "Secretary of Homeland Security",
+   "name": "Mason Smith",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "title": "Director of Central Intelligence Agency",
+   "name": "Angel Nakamura",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "title": "Secretary of Defense",
+   "name": "Henry Taylor",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "title": "Ambassador to the United Nations",
+   "name": "Laura Hamilton",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "title": "Secretary of Treasury",
+   "name": "Ben Almora",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "title": "Director of Central Intelligence",
+   "name": "Ethan Irons-Wright",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "title": "Secretarty of Defense",
+   "name": "Omar Bradely",
+   "president": "Mateo Powell-Bishop"
+  },
+  {
+   "title": "Secretary of Homeland Security",
+   "name": "Devin Miller",
+   "president": "Devin Miller"
+  }
+ ],
+ "updated": "2026-12-17"
 }
